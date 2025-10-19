@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Women's Day Greeting</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Dancing Script', cursive;
+        background: #ffe6eb;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    /* Letter container */
+    .letter-container {
+        position: relative;
+        cursor: pointer;
+        width: 120px;
+        height: 90px;
+        background: #fff0f0;
+        border: 3px solid #ff4d6d;
+        border-radius: 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 0 20px rgba(255,77,109,0.5);
+        transition: transform 0.3s;
+        overflow: hidden;
+    }
+
+    .letter-container:hover {
+        transform: scale(1.1);
+    }
+
+    /* Envelope flap (tam giác đúng chiều) */
+    .flap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 0;
+        border-left: 60px solid transparent;
+        border-right: 60px solid transparent;
+        border-top: 40px solid #ff4d6d; /* nhọn hướng xuống, đúng hình nắp */
+        transform-origin: top center;
+        transition: transform 0.7s ease;
+        z-index: 2;
+    }
+
+    /* Heart animation */
+    .heart {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: #ff4d6d;
+        transform: rotate(-45deg);
+        top: 50%;
+        left: 50%;
+        opacity: 0;
+    }
+
+    .heart::before,
+    .heart::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: #ff4d6d;
+        border-radius: 50%;
+    }
+
+    .heart::before {
+        top: -10px;
+        left: 0;
+    }
+
+    .heart::after {
+        top: 0;
+        left: 10px;
+    }
+
+    /* Letter box */
+    .letter-box {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        width: 400px;
+        padding: 30px;
+        background: #fff0f0;
+        border-radius: 20px;
+        box-shadow: 0 0 30px rgba(255,0,80,0.3);
+        transform: translate(-50%, -50%) scale(0);
+        transition: transform 0.5s ease;
+        text-align: center;
+        z-index: 1;
+    }
+
+    .letter-box.show {
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    .letter-box h2 {
+        margin-bottom: 20px;
+        color: #d62828;
+    }
+
+    .letter-box p {
+        font-size: 18px;
+        line-height: 1.5;
+        color: #ff4d6d;
+    }
+
+    .close-btn {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 25px;
+        color: #d62828;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<div class="letter-container" id="letterIcon">
+    <div class="flap" id="flap"></div>
+</div>
+
+<div class="letter-box" id="letterBox">
+    <div class="close-btn" id="closeBtn">&times;</div>
+    <h2 id="letterTitle"></h2>
+    <p id="letterContent"></p>
+</div>
+
+<script>
+    const letterIcon = document.getElementById('letterIcon');
+    const letterBox = document.getElementById('letterBox');
+    const flap = document.getElementById('flap');
+    const closeBtn = document.getElementById('closeBtn');
+
+    const letterTitleText = "Gửi Trần Minh Phương!";
+    const letterContentText = "Hôm nay là ngày 20/10, toi chúc bạn luôn hạnh phúc và gặp nhiều may mắn trong cuộc sống. Hãy luôn giữ nụ cười trên môi và đừng lo lắng về những điều không đáng nhé!";
+
+    // Typing effect
+    function typeText(element, text, speed=100) {
+        let index = 0;
+        element.textContent = "";
+        let interval = setInterval(() => {
+            element.textContent += text[index];
+            index++;
+            if(index >= text.length) clearInterval(interval);
+        }, speed);
+    }
+
+    // Show letter on click with flap animation
+    letterIcon.addEventListener('click', () => {
+        flap.style.transform = "rotateX(-180deg)"; // nắp bay lên
+        setTimeout(() => {
+            letterBox.classList.add('show');
+            typeText(document.getElementById('letterTitle'), letterTitleText, 150);
+            typeText(document.getElementById('letterContent'), letterContentText, 50);
+        }, 700); // chờ flap bay lên xong mới hiện nội dung
+    });
+
+    // Close letter
+    closeBtn.addEventListener('click', () => {
+        letterBox.classList.remove('show');
+        flap.style.transform = "rotateX(0deg)"; // nắp trở về
+    });
+
+    // Heart animation
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.style.left = (Math.random() * window.innerWidth) + 'px';
+        heart.style.top = window.innerHeight + 'px';
+        document.body.appendChild(heart);
+
+        let duration = 4000 + Math.random()*2000;
+        let start = Date.now();
+
+        function animate() {
+            let timePassed = Date.now() - start;
+            let progress = timePassed / duration;
+            heart.style.top = (window.innerHeight - progress*window.innerHeight) + 'px';
+            heart.style.opacity = 1 - progress;
+            if(progress < 1) requestAnimationFrame(animate);
+            else heart.remove();
+        }
+
+        animate();
+    }
+
+    setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
